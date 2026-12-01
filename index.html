@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Protótipo acadêmico de atendimento estudantil por chatbot.">
+  <title>AtendeAluno | Atendimento acadêmico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home" aria-label="AtendeAluno - início">
+      <span class="brand-icon">A</span>
+      <span><strong>AtendeAluno</strong><small>Atendimento acadêmico</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="demo-tag">PROTÓTIPO ACADÊMICO</span>
+      <button class="button button-ghost button-small hidden" id="admin-open" type="button">Painel do atendente</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="screen login-screen" id="login-screen">
+      <div class="login-card">
+        <div class="hero-mark">A</div>
+        <p class="eyebrow">SEJA BEM-VINDO(A)</p>
+        <h1>Como podemos ajudar?</h1>
+        <p class="muted intro">Informe sua matrícula para acessar os serviços de atendimento acadêmico.</p>
+        <form id="login-form" novalidate>
+          <label for="matricula">Número da matrícula</label>
+          <input id="matricula" name="matricula" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="Ex.: 2026001" maxlength="20" required>
+          <p class="form-message" id="login-message" role="alert"></p>
+          <button class="button button-primary button-wide" type="submit">Entrar no atendimento <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="privacy-note"><span aria-hidden="true">🔒</span> Demonstração com dados fictícios. Não informe dados reais.</div>
+        <button class="text-button" id="show-demo-data" type="button">Ver matrículas de demonstração</button>
+        <div class="demo-data hidden" id="demo-data">
+          <strong>Cadastros disponíveis:</strong>
+          <span>2026001 · Ana Oliveira</span>
+          <span>2026002 · Pedro Santos</span>
+          <span>2026003 · Julia Martins</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen app-screen hidden" id="app-screen">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">CENTRAL DE ATENDIMENTO</p>
+          <h1>Olá, <span id="student-name">estudante</span>!</h1>
+          <p class="muted">Escolha abaixo o que você precisa resolver.</p>
+        </div>
+        <button class="button button-outline button-small" id="logout" type="button">Sair</button>
+      </div>
+
+      <div class="student-strip">
+        <div class="avatar" id="student-initials">A</div>
+        <div><strong id="student-full-name">Aluno</strong><small id="student-course">Curso</small></div>
+        <span class="student-id" id="student-id"></span>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">SERVIÇOS</p><h2>Como podemos ajudar?</h2></div>
+        <span class="level-pill">Atendimento Nível 1</span>
+      </div>
+
+      <div class="service-grid">
+        <button class="service-card" data-service="boleto" type="button">
+          <span class="service-icon">▤</span><strong>Segunda via de boleto</strong>
+          <small>Consulte valores e vencimentos</small><span class="card-arrow">→</span>
+        </button>
+        <button class="service-card" data-service="link" type="button">
+          <span class="service-icon">↗</span><strong>Link da aula</strong>
+          <small>Encontre o acesso à sala virtual</small><span class="card-arrow">→</span>
+        </button>
+        <button class="service-card" data-service="portal" type="button">
+          <span class="service-icon">▣</span><strong>Acesso ao portal</strong>
+          <small>Orientações para recuperar o acesso</small><span class="card-arrow">→</span>
+        </button>
+        <button class="service-card" data-service="horarios" type="button">
+          <span class="service-icon">◷</span><strong>Horários das aulas</strong>
+          <small>Consulte os dias e horários</small><span class="card-arrow">→</span>
+        </button>
+        <button class="service-card service-card-wide" data-service="humano" type="button">
+          <span class="service-icon">♧</span><strong>Falar com atendente</strong>
+          <small>Registre uma solicitação para análise humana</small><span class="card-arrow">→</span>
+        </button>
+      </div>
+
+      <section class="result-panel hidden" id="result-panel" aria-live="polite">
+        <div class="result-heading">
+          <div><p class="eyebrow">ATENDENTE VIRTUAL</p><h2 id="result-title">Resultado</h2></div>
+          <button class="icon-button" id="close-result" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div id="result-content"></div>
+      </section>
+    </section>
+
+    <section class="screen admin-screen hidden" id="admin-screen">
+      <div class="welcome-row">
+        <div><p class="eyebrow">ÁREA INTERNA DEMONSTRATIVA</p><h1>Painel do atendente</h1>
+          <p class="muted">Acompanhe as solicitações registradas no navegador.</p></div>
+        <button class="button button-outline button-small" id="admin-back" type="button">Voltar ao atendimento</button>
+      </div>
+      <div class="admin-warning">Este painel é demonstrativo e não possui autenticação de atendente. Não utilize dados reais.</div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total de solicitações</span><strong id="stat-total">0</strong></article>
+        <article class="stat-card"><span>Aguardando</span><strong id="stat-pending">0</strong></article>
+        <article class="stat-card"><span>Em análise</span><strong id="stat-progress">0</strong></article>
+        <article class="stat-card"><span>Concluídas</span><strong id="stat-done">0</strong></article>
+      </div>
+      <div class="table-card">
+        <div class="table-heading"><h2>Solicitações recebidas</h2><button class="button button-outline button-small" id="refresh-tickets" type="button">Atualizar lista</button></div>
+        <div id="ticket-list" class="ticket-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AtendeAluno · Projeto Integrador – Programação Web</span>
+    <span>Protótipo acadêmico com dados simulados</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
